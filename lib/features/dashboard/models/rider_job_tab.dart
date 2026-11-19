@@ -1,0 +1,4 @@
+enum RiderJobTab {
+  availableJobs,
+  myDeliveries,
+}

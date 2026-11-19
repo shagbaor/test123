@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "samdev": {
+      "type": "local",
+      "command": [
+        "samdev",
+        "mcp",
+        "serve"
+      ],
+      "enabled": true
+    }
+  },
+  "instructions": [
+    "AGENTS.md"
+  ]
+}

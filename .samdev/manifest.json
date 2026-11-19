@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "projectName": "vorapicks",
+  "displayName": "Vorapicks",
+  "organization": "co.vorapicks",
+  "bundleId": "co.vorapicks.vorapicks",
+  "templateVersion": "0.1.0",
+  "aiSource": ".docs/ai"
+}
