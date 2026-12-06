@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2E5A44" />
+  <title>RSVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #E6EDE6;
+      --green: #2E5A44;
+      --green-dark: #24493A;
+      --ink: #2B2F2C;
+      --muted: #5C665F;
+      --field: #FDFCF8;
+      --border: #DCE2DB;
+      --gold: #D1A262;
+      --error: #A3412F;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Jost", system-ui, sans-serif;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 40px 28px 72px;
+    }
+    header { text-align: center; }
+    .eyebrow {
+      margin: 0;
+      font-size: 13px;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-left: 0.42em;
+    }
+    h1 {
+      margin: 14px 0 22px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 400;
+      font-size: 44px;
+      letter-spacing: 0.02em;
+      color: var(--green);
+      line-height: 1;
+    }
+    .intro {
+      margin: 0 auto;
+      max-width: 470px;
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .rule {
+      width: 86px;
+      height: 1px;
+      margin: 30px auto 0;
+      background: var(--gold);
+      border: 0;
+    }
+    form { margin-top: 64px; }
+    .field { margin-bottom: 26px; }
+    label, legend {
+      display: block;
+      margin: 0 0 12px;
+      padding: 0;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .opt { color: var(--muted); }
+    input[type="text"], input[type="email"], textarea {
+      width: 100%;
+      padding: 18px 20px;
+      font: inherit;
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--field);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    textarea { min-height: 130px; resize: vertical; line-height: 1.5; }
+    input::placeholder, textarea::placeholder { color: #8E978F; opacity: 1; }
+    input:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(46, 90, 68, .12);
+    }
+    fieldset { border: 0; margin: 0 0 26px; padding: 0; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .choice input { position: absolute; opacity: 0; pointer-events: none; }
+    .choice span {
+      display: block;
+      padding: 17px 10px;
+      text-align: center;
+      font-size: 16px;
+      background: var(--field);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .choice input:focus-visible + span { box-shadow: 0 0 0 3px rgba(46, 90, 68, .25); }
+    .choice input:checked + span {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .invalid input[type="text"], .invalid input[type="email"], .invalid .choice span { border-color: var(--error); }
+    .error-msg { margin: 8px 0 0; font-size: 14px; color: var(--error); min-height: 0; }
+    .error-msg:empty { display: none; }
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 10px;
+      padding: 20px;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--green);
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background .15s, opacity .15s;
+    }
+    button[type="submit"]:hover { background: var(--green-dark); }
+    button[type="submit"]:disabled { opacity: .7; cursor: default; }
+    .form-status { margin: 16px 0 0; text-align: center; font-size: 15px; color: var(--error); }
+    .form-status:empty { display: none; }
+    .thanks { text-align: center; margin-top: 64px; }
+    .thanks h2 {
+      margin: 0 0 14px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 400;
+      font-size: 34px;
+      color: var(--green);
+    }
+    .thanks p { margin: 0 auto; max-width: 420px; font-size: 18px; font-weight: 300; line-height: 1.55; color: var(--muted); }
+    .thanks button {
+      margin-top: 28px;
+      background: none;
+      border: 0;
+      font: inherit;
+      font-size: 14px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--green);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    [hidden] { display: none !important; }
+    @media (max-width: 380px) {
+      main { padding: 32px 18px 56px; }
+      .choices { gap: 10px; }
+      .choice span { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Kindly respond</p>
+      <h1>RSVP</h1>
+      <p class="intro">Your presence would mean the world to us. Please let us know if you can celebrate with us by December 12, 2026.</p>
+      <hr class="rule" />
+    </header>
+
+    <form id="rsvp-form" novalidate>
+      <div class="field" id="f-name">
+        <label for="full_name">Full name</label>
+        <input id="full_name" name="full_name" type="text" placeholder="Your name" autocomplete="name" maxlength="120" required />
+        <p class="error-msg" id="e-name"></p>
+      </div>
+
+      <div class="field" id="f-email">
+        <label for="email">Email <span class="opt">(optional)</span></label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" />
+        <p class="error-msg" id="e-email"></p>
+      </div>
+
+      <fieldset id="f-attending">
+        <legend>Will you be joining us?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="attending" value="yes" /><span>Joyfully accepts</span></label>
+          <label class="choice"><input type="radio" name="attending" value="no" /><span>Regretfully declines</span></label>
+        </div>
+        <p class="error-msg" id="e-attending"></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="note">A note for the couple <span class="opt">(optional)</span></label>
+        <textarea id="note" name="note" placeholder="Share your wishes and blessings..." maxlength="2000"></textarea>
+      </div>
+
+      <!-- Honeypot: real guests never see or fill this. -->
+      <div class="hp" aria-hidden="true">
+        <label for="website">Website</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <button type="submit" id="submit">Send RSVP</button>
+      <p class="form-status" id="form-status" role="alert"></p>
+    </form>
+
+    <section class="thanks" id="thanks" hidden aria-live="polite">
+      <h2 id="thanks-title">Thank you</h2>
+      <p id="thanks-text"></p>
+      <button type="button" id="again">Send another response</button>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    // Public (publishable/anon) values — safe to ship in the browser; RLS only allows inserts.
+    const SUPABASE_URL = "YOUR_SUPABASE_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const form = document.getElementById("rsvp-form");
+    const submitBtn = document.getElementById("submit");
+    const statusEl = document.getElementById("form-status");
+    const thanks = document.getElementById("thanks");
+    const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+    function setError(fieldId, msgId, msg) {
+      document.getElementById(fieldId).classList.toggle("invalid", !!msg);
+      document.getElementById(msgId).textContent = msg || "";
+    }
+
+    function validate(data) {
+      let ok = true;
+      if (!data.full_name) { setError("f-name", "e-name", "Please enter your name."); ok = false; }
+      else setError("f-name", "e-name", "");
+      if (data.email && !EMAIL_RE.test(data.email)) { setError("f-email", "e-email", "Please enter a valid email address."); ok = false; }
+      else setError("f-email", "e-email", "");
+      if (data.attending === null) { setError("f-attending", "e-attending", "Please let us know if you can make it."); ok = false; }
+      else setError("f-attending", "e-attending", "");
+      return ok;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.textContent = "";
+      const fd = new FormData(form);
+      const choice = fd.get("attending");
+      const data = {
+        full_name: (fd.get("full_name") || "").trim(),
+        email: (fd.get("email") || "").trim() || null,
+        attending: choice === "yes" ? true : choice === "no" ? false : null,
+        note: (fd.get("note") || "").trim() || null,
+      };
+      if (!validate(data)) return;
+
+      if (fd.get("website")) { showThanks(data); return; } // bot
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+      const { error } = await supabase.from("rsvps").insert(data);
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send RSVP";
+
+      if (error) {
+        console.error(error);
+        statusEl.textContent = "Sorry, we couldn't send your RSVP. Please try again.";
+        return;
+      }
+      showThanks(data);
+    });
+
+    function showThanks(data) {
+      const first = data.full_name.split(/\s+/)[0];
+      document.getElementById("thanks-title").textContent = `Thank you, ${first}`;
+      document.getElementById("thanks-text").textContent = data.attending
+        ? "We're overjoyed you'll be celebrating with us. We can't wait to see you!"
+        : "We'll miss you dearly, and we're grateful for your love and wishes.";
+      form.hidden = true;
+      thanks.hidden = false;
+    }
+
+    document.getElementById("again").addEventListener("click", () => {
+      form.reset();
+      thanks.hidden = true;
+      form.hidden = false;
+      document.getElementById("full_name").focus();
+    });
+  </script>
+</body>
+</html>
